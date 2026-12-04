@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl space-y-10 text-base leading-8 text-[#425b4e]">
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Data Controller</h2>
-            <p className="mt-4">Data controller is {COMPANY_INFO.legalName}, {COMPANY_INFO.address.street}, {COMPANY_INFO.address.postalCode} {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}, VAT ID: {COMPANY_INFO.registration.davčnaŠt}. Lumeli is a brand of {COMPANY_INFO.legalName}. Contact: {COMPANY_INFO.webStudio.email}</p>
+            <p className="mt-4">Data controller is {COMPANY_INFO.legalName}, {COMPANY_INFO.address.street}, {COMPANY_INFO.address.postalCode} {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}, Reg. No: {COMPANY_INFO.registration.registrationNumber}, VAT ID: {COMPANY_INFO.registration.vatId}. Lumeli is a brand of {COMPANY_INFO.legalName}. Contact: {COMPANY_INFO.contact.email}</p>
           </section>
 
           <section>
