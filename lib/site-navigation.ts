@@ -7,6 +7,7 @@ export const siteNavigation = [
   { href: '/ponudba', label: 'Ponudba' },
   { href: '/kuponi', label: 'Kuponi' },
   { href: '/konfigurator', label: 'Konfigurator' },
+  { href: '/partnerji', label: 'Partnerji' },
   { href: '/o-nas', label: 'O nas' },
   { href: '/kontakt', label: 'Kontakt' },
 ] as const;

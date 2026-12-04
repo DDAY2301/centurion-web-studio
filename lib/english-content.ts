@@ -68,5 +68,10 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Detailed list', text: 'Currently only essential cookies for session and security are used. When analytics or marketing cookies are added, they will be listed here with purpose, provider and duration.' },
     { title: 'Consent and withdrawal', text: 'Non-essential cookies require explicit opt-in consent. You may withdraw consent anytime by deleting cookies in browser settings or via our consent manager (to be added when analytics/marketing introduced).' },
     { title: 'Contact', text: 'For questions about cookies, contact us at dan.grmusa@gmail.com.' }
-  ], action: { label: 'Back to contact', href: '/en/kontakt' } }
+  ], action: { label: 'Back to contact', href: '/en/kontakt' } },
+  'partnerji': { title: 'Partners', eyebrow: 'Partnership Program', heading: 'Grow together with Lumeli.', description: 'We build long-term partnerships with agencies, consultants and technology providers who share our commitment to quality and thoughtful digital products.', cards: [
+    { title: 'Referral partner', text: 'Refer clients to us and earn 15% commission on contract value. Dedicated partner dashboard and fast collaboration decisions.', link: '/en/kontakt', linkLabel: 'Become referral partner' },
+    { title: 'Technology partner', text: 'Collaborate on complex integrations, API connections and custom requirements. Joint business case development and technical knowledge sharing.', link: '/en/kontakt', linkLabel: 'Become technology partner' },
+    { title: 'Agency partner', text: 'White-label delivery under your brand. Special agency terms and priority support for your client projects.', link: '/en/kontakt', linkLabel: 'Become agency partner' }
+  ], action: { label: 'Start partnership conversation', href: '/en/kontakt' } }
 };
