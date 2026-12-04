@@ -5,10 +5,10 @@ import PageIntro from '@/components/PageIntro';
 export const metadata: Metadata = { title: 'Storitve', description: 'Oblikovanje, izdelava in izboljševanje spletnih strani z Lumeli.' };
 
 const services = [
-  { title: 'Spletne strani za podjetja', description: 'Pregledna in privlačna spletna predstavitev, ki deluje na telefonu, tablici in računalniku.', icon: '01' },
+  { title: 'Sodobne poslovne spletne strani', description: 'Individualna zasnova in razvoj z Next.js, React in TypeScript. Hitro delovanje, odzivna postavitev in dobra osnova za nadaljnjo rast.', icon: '01' },
   { title: 'Spletne pristajalne strani', description: 'Osredotočena predstavitev ponudbe, dogodka ali storitve z jasnim naslednjim korakom.', icon: '02' },
   { title: 'Prenova obstoječih strani', description: 'Novi pogled na obstoječo spletno stran — od vizualnega jezika do uporabniške poti.', icon: '03' },
-  { title: 'Digitalni produkti', description: 'Prilagojene spletne funkcionalnosti in uporabniške izkušnje, kjer običajna predstavitev ni dovolj.', icon: '04' },
+  { title: 'Spletne aplikacije po meri', description: 'Interaktivni uporabniški tokovi, namenske funkcije, portali in API-povezave glede na potrjene potrebe projekta. Zahtevnejše integracije po potrebi izvedemo s strokovnimi partnerji.', icon: '04' },
   { title: 'SEO in dostopnost', description: 'Tehnično premišljena struktura, berljiva vsebina in dobra osnova za iskalnike.', icon: '05' },
   { title: 'Vzdrževanje in izboljšave', description: 'Posodobitve, tehnični popravki in postopna rast, tudi po prvi objavi spletne strani.', icon: '06' },
 ];
@@ -16,7 +16,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <main id="main">
-      <PageIntro eyebrow="Naše storitve" title="Vse, kar potrebuje dobra spletna prisotnost." description="Od prve zamisli do zadnje podrobnosti. Izberemo pristop, ki ustreza vašemu projektu, ne obratno." />
+      <PageIntro eyebrow="Naše storitve" title="Od spletne predstavitve do uporabne aplikacije." description="Načrtujemo in razvijamo premišljene digitalne rešitve. Za vsak projekt izberemo tehnologijo, funkcionalnosti in strokovnjake, ki jih dejansko potrebuje." />
       <section className="bg-white px-5 py-20 sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
