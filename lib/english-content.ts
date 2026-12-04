@@ -8,11 +8,11 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Selected projects', text: 'Our work speaks louder than promises. Explore our four website projects.', link: '/en/portfolio', linkLabel: 'Explore our work' },
     { title: 'A great website starts with the right idea.', text: 'We do more than build websites. We help shape a digital presence with purpose, direction and character.', link: '/en/storitve', linkLabel: 'Explore services' }
   ], action: { label: 'Request a quote', href: '/en/ponudba' } },
-  'storitve': { title: 'Services', eyebrow: 'Our services', heading: 'Everything a strong online presence needs.', description: 'From the first idea to the final detail. We choose the approach that fits your project, not the other way around.', cards: [
-    { title: 'Business websites', text: 'A clear, attractive website that works on phones, tablets and desktops.' },
+  'storitve': { title: 'Services', eyebrow: 'Our services', heading: 'From a website to a useful application.', description: 'We design and build purposeful digital products, selecting the technology and specialist support each project actually requires.', cards: [
+    { title: 'Modern business websites', text: 'Bespoke design and development using Next.js, React and TypeScript, with responsive layouts and room to grow.' },
     { title: 'Landing pages', text: 'A focused presentation of an offer, event or service with a clear next step.' },
     { title: 'Website redesign', text: 'A fresh perspective on your existing website, from visual identity to the user journey.' },
-    { title: 'Digital products', text: 'Custom web functionality and user experiences when a standard website is not enough.' },
+    { title: 'Custom web applications', text: 'Interactive user journeys, custom features, portals and API connections defined by the project scope; complex integrations can be delivered with specialist partners.' },
     { title: 'SEO and accessibility', text: 'A sound technical structure, readable content and a strong foundation for search engines.' },
     { title: 'Maintenance and improvements', text: 'Updates, technical fixes and gradual growth, even after launch.' }
   ], action: { label: 'Explore packages', href: '/en/paketi' } },
