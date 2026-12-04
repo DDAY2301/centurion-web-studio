@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { COMPANY_INFO } from '@/lib/company-info';
 import { usePathname } from 'next/navigation';
 import { localePath } from '@/lib/locales';
 import { CAMPAIGN, isCampaignActive, getDiscountedPrice, COUPON_VARIANTS } from '@/lib/campaign';
@@ -111,10 +112,45 @@ export default function ProjectConfigurator() {
     if (step > 0) setStep(step - 1);
   };
 
-  const handleSubmit = async () => {
+  const createBrief = () => {
+    const lang = english ? 'en' : 'sl';
+    const label = (en: string, sl: string) => english ? en : sl;
+    const type = PROJECT_TYPES.find(item => item.id === state.type)?.label[lang] ?? '—';
+    const scope = SCOPE_OPTIONS.find(item => item.id === state.scope)?.label[lang] ?? '—';
+    const timeline = TIMELINE_OPTIONS.find(item => item.id === state.timeline)?.label[lang] ?? '—';
+    const budget = BUDGET_RANGES.find(item => item.id === state.budget)?.label[lang] ?? '—';
+    const features = FEATURES.filter(item => state.features.includes(item.id)).map(item => item.label[lang]).join(', ') || '—';
+    const amount = calculateEstimate();
+    return [
+      label('Lumeli — Project brief', 'Lumeli — Projektna specifikacija'),
+      label('Project type', 'Tip projekta') + ': ' + type,
+      label('Scope', 'Obseg') + ': ' + scope,
+      label('Features', 'Funkcionalnosti') + ': ' + features,
+      label('Timeline', 'Časovni okvir') + ': ' + timeline,
+      label('Budget', 'Proračun') + ': ' + budget,
+      label('Non-binding estimate', 'Nezavezujoča ocena') + ': ' + (amount === null ? '—' : amount.toLocaleString(english ? 'en-GB' : 'sl-SI') + ' EUR'),
+      label('Name', 'Ime') + ': ' + state.contact.name,
+      label('Email', 'E-pošta') + ': ' + state.contact.email,
+      label('Company', 'Podjetje') + ': ' + state.contact.company,
+      label('Notes', 'Opombe') + ': ' + state.contact.message,
+    ].join('\n');
+  };
+
+  const handleSubmit = () => {
+    const subject = english ? 'Lumeli project enquiry' : 'Povpraševanje za projekt Lumeli';
+    window.location.href = 'mailto:' + COMPANY_INFO.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(createBrief());
     setSubmitted(true);
-    // In production: send to API endpoint
-    console.log('Configurator submission:', { ...state, estimate });
+  };
+
+  const downloadBrief = () => {
+    const url = URL.createObjectURL(new Blob([createBrief()], { type: 'text/plain;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'lumeli-project-brief.txt';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const currentStep = STEPS[step];
@@ -334,11 +370,17 @@ export default function ProjectConfigurator() {
                 disabled={!state.contact.name || !state.contact.email}
                 className="w-full sm:w-auto bg-[#b46b56] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#a65b47] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {submitted ? (english ? 'Submitted!' : 'Poslano!') : english ? 'Get detailed proposal' : 'Pridobite podrobno ponudbo'}
+                {english ? 'Open email draft' : 'Odpri osnutek e-pošte'}
               </button>
+              <button type="button" onClick={downloadBrief} className="w-full sm:w-auto border border-[#416b59] text-[#20362d] px-8 py-3 rounded-lg font-semibold hover:bg-[#e8ebe2] transition-colors">
+                {english ? 'Download project brief (.txt)' : 'Prenesi projektno specifikacijo (.txt)'}
+              </button>
+              <p className="text-sm text-[#53675d]">
+                {english ? 'Your project brief stays on your device until you choose to send it by email.' : 'Specifikacija ostane na vaši napravi, dokler je sami ne pošljete po e-pošti.'}
+              </p>
               {submitted && (
                 <p className="text-center text-sm text-[#53675d]">
-                  {english ? 'We will contact you within 24 hours with a detailed proposal.' : 'Vam bomo v 24 urah poslali podrobno ponudbo.'}
+                  {english ? 'Send the draft from your email app. No enquiry has been sent automatically.' : 'Osnutek pošljite iz svojega e-poštnega programa. Povpraševanje ni bilo samodejno poslano.'}
                 </p>
               )}
             </div>
@@ -372,7 +414,7 @@ export default function ProjectConfigurator() {
                 disabled={!state.contact.name || !state.contact.email}
                 className="px-8 py-3 rounded-lg bg-[#b46b56] text-white font-semibold hover:bg-[#a65b47] transition-colors disabled:opacity-50"
               >
-                {submitted ? (english ? 'Submitted!' : 'Poslano!') : english ? 'Get detailed proposal' : 'Pridobite podrobno ponudbo'}
+                {english ? 'Open email draft' : 'Odpri osnutek e-pošte'}
               </button>
             )}
           </div>
