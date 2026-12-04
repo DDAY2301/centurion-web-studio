@@ -1,0 +1,105 @@
+name: Coupon Exports
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/coupons/*.svg'
+      - '.github/workflows/coupon-exports.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public/coupons/*.svg'
+      - '.github/workflows/coupon-exports.yml'
+
+jobs:
+  export-coupons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install CairoSVG
+        run: |
+          python -m pip install --upgrade pip
+          pip install cairosvg
+
+      - name: Verify SVG files exist
+        run: |
+          echo "SVG files in public/coupons/:"
+          ls -la public/coupons/*.svg || (echo "No SVG files found!" && exit 1)
+
+      - name: Convert coupons to PNG and PDF
+        run: |
+          python -c "
+import pathlib
+import sys
+
+# Add scripts to path
+sys.path.insert(0, 'scripts')
+
+try:
+    import cairosvg
+except ImportError:
+    print('CairoSVG not available')
+    sys.exit(1)
+
+COUPONS_DIR = pathlib.Path('public/coupons')
+OUTPUT_DIR = pathlib.Path('public/coupons')
+
+for svg_file in COUPONS_DIR.glob('*.svg'):
+    base_name = svg_file.stem
+    png_path = OUTPUT_DIR / f'{base_name}.png'
+    pdf_path = OUTPUT_DIR / f'{base_name}.pdf'
+
+    try:
+        cairosvg.svg2png(url=str(svg_file), write_to=str(png_path), output_width=1200, output_height=630)
+        cairosvg.svg2pdf(url=str(svg_file), write_to=str(pdf_path))
+        print(f'✓ Converted {base_name} to PNG and PDF')
+    except Exception as e:
+        print(f'✗ Failed to convert {base_name}: {e}')
+        sys.exit(1)
+"
+
+      - name: Verify output files
+        run: |
+          echo "Output files:"
+          ls -la public/coupons/*.png public/coupons/*.pdf
+
+          png_count=$(ls public/coupons/*.png 2>/dev/null | wc -l)
+          pdf_count=$(ls public/coupons/*.pdf 2>/dev/null | wc -l)
+
+          echo "PNG files: $png_count"
+          echo "PDF files: $pdf_count"
+
+          if [ "$png_count" -ne 4 ] || [ "$pdf_count" -ne 4 ]; then
+            echo "Error: Expected 4 PNG and 4 PDF files, got $png_count PNG and $pdf_count PDF"
+            exit 1
+          fi
+
+          # Check files are non-empty
+          for f in public/coupons/*.png public/coupons/*.pdf; do
+            if [ ! -s "$f" ]; then
+              echo "Error: $f is empty or missing"
+              exit 1
+            fi
+          done
+
+      - name: Create ZIP archive
+        run: |
+          cd public/coupons
+          zip lumeli-black-friday-2026.zip *.png *.pdf *.svg
+          echo "ZIP file created:"
+          ls -la lumeli-black-friday-2026.zip
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coupon-exports
+          path: public/coupons/lumeli-black-friday-2026.zip
+          retention-days: 30
