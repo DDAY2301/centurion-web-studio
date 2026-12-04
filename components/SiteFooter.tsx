@@ -21,12 +21,13 @@ export default function SiteFooter() {
               <Link key={item.href} href={href(item.href)} className="text-sm font-medium text-[#425b4e] underline-offset-4 hover:underline">{english ? englishLabels[index] : item.label}</Link>
             ))}
             <Link href={href("/politika-zasebnosti")} className="text-sm font-medium text-[#425b4e] underline-offset-4 hover:underline">{english ? "Privacy" : "Zasebnost"}</Link>
+            <Link href="/pravni-podatki" className="text-sm font-medium text-[#425b4e] underline-offset-4 hover:underline">{english ? "Legal notice" : "Pravni podatki"}</Link>
           </div>
         </nav>
       </div>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-[#cfdace] px-5 py-5 text-xs text-[#53675d] sm:px-8">
         <span>© {new Date().getFullYear()} Lumeli · {english ? "digital studio" : "digitalni studio"}</span>
-        <span>{english ? "A brand of Centurion d.o.o." : "Blagovna znamka Centurion d.o.o."}</span>
+        <span>{english ? "A brand of" : "Blagovna znamka družbe"} CENTURION, trgovina in storitve, d.o.o. · MŠ 9184015000 · ID za DDV SI95969977</span>
       </div>
     </footer>
   );
