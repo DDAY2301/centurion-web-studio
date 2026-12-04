@@ -55,5 +55,18 @@ export const englishPages: Record<string, EnglishPage> = {
   ], action: { label: 'Back to contact', href: '/en/kontakt' } },
   'kuponi': { title: 'Black Friday coupons', eyebrow: 'Lumeli · Black Friday', heading: '30% off. Four possibilities.', description: 'Choose a coupon for your project and mention BLACKFRIDAY30 when requesting a quotation. The discount applies to the agreed service price.', cards: [
     { title: 'How to use your coupon', text: 'Choose the relevant coupon, save it and mention BLACKFRIDAY30 when requesting a quotation. Third-party costs are excluded unless otherwise agreed.' }
-  ], action: { label: 'Explore packages', href: '/en/paketi' } }
+  ], action: { label: 'Explore packages', href: '/en/paketi' } },
+  'konfigurator': { title: 'Project Configurator', eyebrow: 'Configure your project', heading: 'Configure your web project.', description: 'Select project type, scope, features and timeline to get a non-binding estimate instantly.', cards: [
+    { title: 'Step-by-step process', text: 'Choose project type, scope, features, timeline and budget in a guided flow.' },
+    { title: 'Instant estimate', text: 'Get a non-binding cost estimate based on your selections.' },
+    { title: 'Detailed proposal', text: 'Submit your contact details for a tailored proposal within 24 hours.' }
+  ], action: { label: 'Start configuring', href: '/en/konfigurator' } },
+  'politika-piskotkov': { title: 'Cookie Policy', eyebrow: 'Cookie Policy', heading: 'Cookie policy for Lumeli website.', description: 'Information about cookies and similar technologies used on the Lumeli website.', cards: [
+    { title: 'What are cookies', text: 'Cookies are small text files stored by websites in your browser. They enable site functionality, analytics and improved user experience.' },
+    { title: 'Cookie categories', text: 'Essential (required for site operation), Functional (improved features), Analytics (usage insights), Marketing (targeted advertising). Only essential cookies are used without consent.' },
+    { title: 'Managing cookies', text: 'You can change cookie settings in your browser. Most browsers allow blocking or deleting cookies. Disabling essential cookies may prevent parts of the site from working.' },
+    { title: 'Detailed list', text: 'Currently only essential cookies for session and security are used. When analytics or marketing cookies are added, they will be listed here with purpose, provider and duration.' },
+    { title: 'Consent and withdrawal', text: 'Non-essential cookies require explicit opt-in consent. You may withdraw consent anytime by deleting cookies in browser settings or via our consent manager (to be added when analytics/marketing introduced).' },
+    { title: 'Contact', text: 'For questions about cookies, contact us at dan.grmusa@gmail.com.' }
+  ], action: { label: 'Back to contact', href: '/en/kontakt' } }
 };

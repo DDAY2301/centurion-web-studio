@@ -1,4 +1,4 @@
-export const englishLabels = ['Home', 'Services', 'Portfolio', 'Packages', 'Get a quote', 'Coupons', 'About us', 'Contact'] as const;
+export const englishLabels = ['Home', 'Services', 'Portfolio', 'Packages', 'Get a quote', 'Coupons', 'Configurator', 'About us', 'Contact'] as const;
 export function localePath(pathname: string) {
   const english = pathname === '/en' || pathname.startsWith('/en/');
   const path = (english ? pathname.slice(3) : pathname).replace(/\/$/, '') || '/';
