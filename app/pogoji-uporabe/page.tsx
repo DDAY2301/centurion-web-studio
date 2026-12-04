@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PageIntro from '@/components/PageIntro';
+import LegalPageFrame from '@/components/LegalPageFrame';
 import { COMPANY_INFO } from '@/lib/company-info';
 
 export const metadata: Metadata = {
@@ -10,14 +10,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main id="main">
-      <PageIntro
+    <LegalPageFrame
         eyebrow="Pogoji uporabe"
         title="Pogoji uporabe"
         description="Pogoji za uporabo spletne strani Lumeli in njenih storitev."
-      />
-      <section className="bg-white px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-3xl space-y-10 text-base leading-8 text-[#425b4e]">
+      >
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">1. Sprejem pogojев</h2>
             <p className="mt-4">Z dostopom do te spletne strani in uporabo njenih storitev se strinjate s temi pogoji uporabe. Če se ne strinjate, prosimo, ne uporabljate te strani.</p>
@@ -25,7 +22,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">2. Opis storitev</h2>
-            <p className="mt-4">{COMPANY_INFO.brandName} ({COMPANY_INFO.tradeName}) ponuja storitve spletnega oblikovanja, razvoja, SEO optimizacije, vzdrževanja in digitalnega svetovanja. Podrobnosti storitev so na voljo na strani <Link href="/storitve" className="text-accent-primary hover:underline">Storitve</Link> in <Link href="/paketi" className="text-accent-primary hover:underline">Paketi</Link>.</p>
+            <p className="mt-4">{COMPANY_INFO.brandName} ({COMPANY_INFO.tradeName}) ponuja storitve spletnega oblikovanja, razvoja, SEO optimizacije, vzdrževanja in digitalnega svetovanja. Podrobnosti storitev so na voljo na strani <Link href="/storitve" className="text-[#416b59] underline underline-offset-4">Storitve</Link> in <Link href="/paketi" className="text-[#416b59] underline underline-offset-4">Paketi</Link>.</p>
           </section>
 
           <section>
@@ -65,12 +62,10 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">10. Stik</h2>
-            <p className="mt-4">Za vprašanja glede teh pogojев nas kontaktirajte na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.primaryEmail}</a>.</p>
+            <p className="mt-4">Za vprašanja glede teh pogojев nas kontaktirajte na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-[#416b59] underline underline-offset-4">{COMPANY_INFO.contact.primaryEmail}</a>.</p>
           </section>
 
           <Link href="/" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Nazaj na domačo stran ↗</Link>
-        </div>
-      </section>
-    </main>
+        </LegalPageFrame>
   );
 }
