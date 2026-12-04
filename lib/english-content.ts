@@ -1,3 +1,5 @@
+import { COMPANY_INFO } from './company-info';
+
 export type ContentCard = { title: string; text: string; items?: string[]; link?: string; linkLabel?: string };
 export type EnglishPage = { title: string; eyebrow: string; heading: string; description: string; cards: ContentCard[]; action?: { label: string; href: string } };
 export const englishPages: Record<string, EnglishPage> = {
@@ -75,7 +77,7 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Agency partner', text: 'White-label delivery under your brand. Special agency terms and priority support for your client projects.', link: '/en/kontakt', linkLabel: 'Become agency partner' }
   ], action: { label: 'Start partnership conversation', href: '/en/kontakt' } },
   'pravno-obvestilo': { title: 'Legal Notice', eyebrow: 'Legal Notice', heading: 'Legal notice for Lumeli website.', description: 'Company registration, contact details, copyright, liability and applicable law.', cards: [
-    { title: 'Company and registration', text: 'CENTURION, trgovina in storitve, d.o.o. is the legal entity operating the Lumeli brand. Registered at the District Court of Ljubljana, registration number 9184015000, VAT ID SI91840150.', link: '/en/pravni-podatki', linkLabel: 'Company details' },
+    { title: 'Company and registration', text: `${COMPANY_INFO.legalName} is the legal entity operating the Lumeli brand. Registered at the District Court of Ljubljana, registration number ${COMPANY_INFO.registration.registrationNumber}, VAT ID ${COMPANY_INFO.registration.vatId}.`, link: '/en/pravni-podatki', linkLabel: 'Company details' },
     { title: 'Contact', text: 'Email: dan.grmusa@gmail.com. Website: https://lumeli.net.' },
     { title: 'Responsible person', text: 'The director of Centurion d.o.o. is responsible for editorial content.' },
     { title: 'Copyright', text: 'All content on this website is copyright protected and belongs to Centurion d.o.o. or its licensors. The Lumeli brand and logos are protected trademarks.' },
@@ -98,7 +100,7 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Trade name / Brand', text: 'Lumeli' },
     { title: 'Address', text: 'Ob dolenjski železnici 12, 1000 Ljubljana, Slovenia' },
     { title: 'Registration number', text: '9184015000' },
-    { title: 'VAT ID', text: 'SI91840150' },
+    { title: 'VAT ID', text: COMPANY_INFO.registration.vatId },
     { title: 'Court register', text: 'District Court of Ljubljana' },
     { title: 'Activity', text: 'Web design and development, digital services, consulting' },
     { title: 'Contact', text: 'Email: dan.grmusa@gmail.com. Website: https://lumeli.net.' },
