@@ -1,39 +1,10 @@
 import Link from 'next/link';
+import { COMPANY_INFO, formatLegalEntity } from '@/lib/company-info';
 
 export const revalidate = 86400;
 
-const company = {
-  legalName: 'CENTURION, trgovina in storitve, d.o.o.',
-  brandName: 'Lumeli',
-  tradeName: 'Lumeli',
-  address: {
-    street: 'Ob dolenjski železnici 12',
-    postalCode: '1000',
-    city: 'Ljubljana',
-    country: 'Slovenija',
-  },
-  registration: {
-    registrationNumber: '9184015000',
-    vatId: 'SI95969977',
-  },
-  contact: {
-    email: 'dan.grmusa@gmail.com',
-    website: 'https://lumeli.net',
-  },
-  legal: {
-    privacyPolicy: '/politika-zasebnosti',
-    termsOfService: '/pogoji-uporabe',
-    legalNotice: '/pravno-obvestilo',
-    cookiePolicy: '/politika-piškotkov',
-  },
-};
-
-function formatLegalEntity(c: typeof company): string {
-  return `${c.legalName}, reg. št.: ${c.registration.registrationNumber}, DDV: ${c.registration.vatId}`;
-}
-
 export default function PravnoObvestiloPage() {
-  const c = company;
+  const c = COMPANY_INFO;
 
   return (
     <>
@@ -168,19 +139,9 @@ export default function PravnoObvestiloPage() {
                   </div>
                 </section>
 
-                {/* 8. Platforma za reševanje sporov (ODR) */}
+                {/* 8. Ustrezna zakonodaja */}
                 <section>
-                  <h2 className="text-2xl font-bold text-white mb-4">8. Platforma za reševanje sporov (ODR)</h2>
-                  <div className="space-y-3 text-brand-light">
-                    <p className="text-lg">Evropska komisija zagotavlja platformo za reševanje sporov v povezavi s pogodbami o nakupu storitev na spletu (ODR platforma), dostopno na:</p>
-                    <p className="text-lg"><a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-accent-primary hover:underline">https://ec.europa.eu/consumers/odr</a></p>
-                    <p className="text-lg">Mi ne sodelujemo v postopkih reševanja sporov pred potrošniškimi arbitražnimi organi.</p>
-                  </div>
-                </section>
-
-                {/* 9. Ustrezna zakonodaja */}
-                <section>
-                  <h2 className="text-2xl font-bold text-white mb-4">9. Ustrezna zakonodaja</h2>
+                  <h2 className="text-2xl font-bold text-white mb-4">8. Ustrezna zakonodaja</h2>
                   <div className="space-y-3 text-brand-light">
                     <p className="text-lg">Na pravne razmerje med vami in {c.legalName} velja slovensko pravo.</p>
                     <p className="text-lg">Za vse spore je pristojno sodišče v Ljubljani.</p>

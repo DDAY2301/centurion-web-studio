@@ -5,60 +5,60 @@ import { COMPANY_INFO } from '@/lib/company-info';
 
 export const metadata: Metadata = {
   title: 'Zasebnost | Lumeli',
-  description: 'Privacy policy for Lumeli - Centurion Web Studio. Learn about data collection, processing, and your rights.',
+  description: 'Politika zasebnosti Lumeli - Centurion Web Studio. Informacije o zbiranju, obdelavi in vaših pravicah.',
 };
 
 export default function PrivacyPage() {
   return (
     <main id="main">
       <PageIntro
-        eyebrow="Privacy"
-        title="Your Privacy Matters"
-        description="Learn how Lumeli collects, uses, and protects your personal data. Your rights and our commitments."
+        eyebrow="Zasebnost"
+        title="Vaša zasebnost je pomembna"
+        description="Izvedite, kako Lumeli zbira, uporablja in zaščitiva vaše osebne podatke. Vaše pravice in naši zaveznosti."
       />
       <section className="bg-white px-5 py-20 sm:px-8">
         <div className="mx-auto max-w-3xl space-y-10 text-base leading-8 text-[#425b4e]">
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Data Controller</h2>
-            <p className="mt-4">Data controller is {COMPANY_INFO.legalName}, {COMPANY_INFO.address.street}, {COMPANY_INFO.address.postalCode} {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}, Reg. No: {COMPANY_INFO.registration.registrationNumber}, VAT ID: {COMPANY_INFO.registration.vatId}. Lumeli is a brand of {COMPANY_INFO.legalName}. Contact: {COMPANY_INFO.contact.email}</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Upravljavec podatkov</h2>
+            <p className="mt-4">Upravljavec je {COMPANY_INFO.legalName}, {COMPANY_INFO.address.street}, {COMPANY_INFO.address.postalCode} {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}, matična številka {COMPANY_INFO.registration.registrationNumber}, ID za DDV: {COMPANY_INFO.registration.vatId}. Lumeli je blagovna znamka {COMPANY_INFO.legalName}. Kontakt: {COMPANY_INFO.contact.email}</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Contact Form Processing</h2>
-            <p className="mt-4">We will clearly present the purpose of data processing, legal basis, retention period, recipients, and rights before enabling the contact form. Currently, online inquiry submission is temporarily disabled.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Obrazec za povpraševanje</h2>
+            <p className="mt-4">Pred omogočanjem obrazca bomo jasno predstavili namen obdelave, pravno podlago, rok hrambe, prejemnike in način uveljavljanja pravic. Trenutno je oddaja spletnih povpraševanj onemogočena.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Email Communications & Rights</h2>
-            <p className="mt-4">When you contact us via email, we process the information you provide for responding to your inquiry and potential collaboration. Legal basis is based on your request or legitimate business interest. You have the right to access, correct, delete, restrict processing, data portability, and object to processing. You may also file complaints with the Information Commissioner of Slovenia (PIA RS) at https://www.ip-rs.si/.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">E-poštna povpraševanja in pravice</h2>
+            <p className="mt-4">Če nam pišete po e-pošti, obdelujemo podatke, ki nam jih posredujete, za odgovor na povpraševanje in komunikacijo o morebitnem sodelovanju. Pravna podlaga je glede na okoliščine izvedba ukrepov pred sklenitvijo pogodbe na vašo zahtevo ali zakoniti interes za poslovno komunikacijo. Imate pravico do dostopa, popravka, izbrisa, omejitve, prenosljivosti in pritožbe, kadar je posamezna pravica uporabljiva. Pravico imate tudi do pritožbe pri <a className="underline" href="https://www.ip-rs.si/">Informacijskem pooblaščencu RS</a>.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Technical Services</h2>
-            <p className="mt-4">Details regarding hosting, analytics, and cookies will be specified in the complete privacy policy when published. Currently under development.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Tehnične storitve</h2>
+            <p className="mt-4">Podrobnosti o gostovanju, analitiki in piškotkih bodo navedene v popolni politici zasebnosti ob objavi. Trenutno v razvoju.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Before Public Publication</h2>
-            <p className="mt-4">This page is a working draft and does not constitute the final privacy policy. The complete policy will be published after review and verification.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Pred javno objavo</h2>
+            <p className="mt-4">Ta stran je delovna različica in ne nadomešča dokončnega pravnega obvestila o obdelavi osebnih podatkov.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Automated Processing & Profiling</h2>
-            <p className="mt-4">We do not use automated decision-making or profiling that significantly affects your rights. All data processing is manual and purposeful.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Avtomatizirana odločanje in profiliranje</h2>
+            <p className="mt-4">Ne uporabljamo avtomatiziranega odločanja ali profiliranja, ki bi bistveno vplivalo na vaše pravice. Vsa obdelava podatkov je namenjena in ročna.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">International Data Transfers</h2>
-            <p className="mt-4">Data may be transferred to countries outside the European Economic Area. We ensure appropriate safeguards are in place for such transfers.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Mednarodni prenos podatkov</h2>
+            <p className="mt-4">Podatki lahko prenašamo v države zunaj Evropskega gospodarskega prostora. Zagotovimo ustrezne varnostne ukrepe za takšne prenose.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-[#293b34]">Your Rights</h2>
-            <p className="mt-4">You may exercise your rights by contacting us at {COMPANY_INFO.contact.email}. You also have the right to lodge complaints with the Information Commissioner of Slovenia (PIA RS) at https://www.ip-rs.si/.</p>
+            <h2 className="text-2xl font-semibold text-[#293b34]">Vaše pravice</h2>
+            <p className="mt-4">Svoje pravice lahko uveljavite s stikom na {COMPANY_INFO.contact.email}. Pravico imate tudi do pritožbe pri Informacijskem pooblaščencu RS (https://www.ip-rs.si/).</p>
           </section>
 
-          <Link href="/o-nas-kontakt" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Back to Contact ↗</Link>
+          <Link href="/o-nas-kontakt" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Nazaj na kontakt ↗</Link>
         </div>
       </section>
     </main>

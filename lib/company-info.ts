@@ -25,8 +25,6 @@ export const COMPANY_INFO = {
     registrationNumber: '9184015000',
     /** VAT ID (DDV) - format: SI95969977 */
     vatId: 'SI95969977',
-    /** Date of registration */
-    registrationDate: '1999-01-01',
   },
 
   /** Contact information from verified registry */
@@ -40,7 +38,7 @@ export const COMPANY_INFO = {
     privacyPolicy: '/politika-zasebnosti',
     termsOfService: '/pogoji-uporabe',
     legalNotice: '/pravno-obvestilo',
-    cookiePolicy: '/politika-piškotkov',
+    cookiePolicy: '/politika-piskotkov',
   },
 };
 
