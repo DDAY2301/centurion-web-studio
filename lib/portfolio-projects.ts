@@ -60,3 +60,14 @@ export const portfolioProjects: PortfolioProject[] = [
 export function getPortfolioProject(slug: string): PortfolioProject | undefined {
   return portfolioProjects.find((project) => project.slug === slug);
 }
+
+const englishProjects: Record<string, Pick<PortfolioProject, 'category' | 'eyebrow' | 'introduction' | 'overview'>> = {
+  'blog-lab': { category: 'Digital media', eyebrow: 'A place for stories', introduction: 'A digital space for culture, entertainment, sport and engaging stories.', overview: 'BlogLab is an editorially focused website where readers can easily discover content through clear categories and a cohesive front page.' },
+  'black-raven': { category: 'Brand website', eyebrow: 'Experiences rooted in nature', introduction: 'The digital home of Wilderness Academy and its outdoor programmes.', overview: 'Black Raven Solutions presents outdoor courses, camps and other activities, with a distinctive identity and clear programme information.' },
+  'zavod-zzt': { category: 'Organisation website', eyebrow: 'A space for green ideas', introduction: 'The website of the Institute for Green Technology.', overview: 'The digital identity of an institute dedicated to green technology and environmental topics.' },
+  'moj-glas-steje': { category: 'Project website', eyebrow: 'A clear space for the message', introduction: 'The website of the Moj Glas Šteje project.', overview: 'A reference project in the Lumeli portfolio. Unverified functionality and results are not claimed.' },
+};
+
+export function localizePortfolioProject(project: PortfolioProject, english: boolean): PortfolioProject {
+  return english ? { ...project, ...englishProjects[project.slug] } : project;
+}
