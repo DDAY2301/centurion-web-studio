@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PageIntro from '@/components/PageIntro';
+import LegalPageFrame from '@/components/LegalPageFrame';
 import { COMPANY_INFO } from '@/lib/company-info';
 
 export const metadata: Metadata = {
@@ -10,14 +10,11 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <main id="main">
-      <PageIntro
+    <LegalPageFrame
         eyebrow="Politika piškotkov"
         title="Politika piškotkov"
         description="Informacije o uporabi piškotkov in podobnih tehnologij na spletni strani Lumeli."
-      />
-      <section className="bg-white px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-3xl space-y-10 text-base leading-8 text-[#425b4e]">
+      >
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">1. Kaj so piškotki</h2>
             <p className="mt-4">Piškotki so majhne besedilne datoteke, ki jih spletna stran shrani v vaš brskalnik. Omogočajo delovanje strani, analitiko in boljšo uporabniško izkušnjo.</p>
@@ -62,12 +59,10 @@ export default function CookiePolicyPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">6. Stik</h2>
-            <p className="mt-4">Za vprašanja glede piškotkov nas kontaktirajte na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.primaryEmail}</a> ali <a href={`mailto:${COMPANY_INFO.contact.emails[1]}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.emails[1]}</a>.</p>
+            <p className="mt-4">Za vprašanja glede piškotkov nas kontaktirajte na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-[#416b59] underline underline-offset-4">{COMPANY_INFO.contact.primaryEmail}</a> ali <a href={`mailto:${COMPANY_INFO.contact.emails[1]}`} className="text-[#416b59] underline underline-offset-4">{COMPANY_INFO.contact.emails[1]}</a>.</p>
           </section>
 
           <Link href="/" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Nazaj na domačo stran ↗</Link>
-        </div>
-      </section>
-    </main>
+        </LegalPageFrame>
   );
 }
