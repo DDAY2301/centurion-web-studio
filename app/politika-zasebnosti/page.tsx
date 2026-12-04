@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PageIntro from '@/components/PageIntro';
+import LegalPageFrame from '@/components/LegalPageFrame';
 import { COMPANY_INFO } from '@/lib/company-info';
 
 export const metadata: Metadata = {
@@ -10,14 +10,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main id="main">
-      <PageIntro
+    <LegalPageFrame
         eyebrow="Zasebnost"
         title="Vaša zasebnost je pomembna"
         description="Izvedite, kako Lumeli zbira, uporablja in zaščitiva vaše osebne podatke. Vaše pravice in naši zaveznosti."
-      />
-      <section className="bg-white px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-3xl space-y-10 text-base leading-8 text-[#425b4e]">
+      >
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Upravljavec podatkov</h2>
             <p className="mt-4">Upravljavec je {COMPANY_INFO.legalName}, {COMPANY_INFO.address.street}, {COMPANY_INFO.address.postalCode} {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}, matična številka {COMPANY_INFO.registration.registrationNumber}, ID za DDV: {COMPANY_INFO.registration.vatId}. Lumeli je blagovna znamka {COMPANY_INFO.legalName}. Kontakt: {COMPANY_INFO.contact.emails.join(', ')}</p>
@@ -55,12 +52,10 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Vaše pravice</h2>
-            <p className="mt-4">Svoje pravice lahko uveljavite s stikom na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.primaryEmail}</a> ali <a href={`mailto:${COMPANY_INFO.contact.emails[1]}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.emails[1]}</a>. Pravico imate tudi do pritožbe pri Informacijskem pooblaščencu RS (https://www.ip-rs.si/).</p>
+            <p className="mt-4">Svoje pravice lahko uveljavite s stikom na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-[#416b59] underline underline-offset-4">{COMPANY_INFO.contact.primaryEmail}</a> ali <a href={`mailto:${COMPANY_INFO.contact.emails[1]}`} className="text-[#416b59] underline underline-offset-4">{COMPANY_INFO.contact.emails[1]}</a>. Pravico imate tudi do pritožbe pri Informacijskem pooblaščencu RS (https://www.ip-rs.si/).</p>
           </section>
 
-          <Link href="/o-nas-kontakt" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Nazaj na kontakt ↗</Link>
-        </div>
-      </section>
-    </main>
+          <Link href="/kontakt" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Nazaj na kontakt ↗</Link>
+        </LegalPageFrame>
   );
 }
