@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import BlackFridayBanner from '@/components/BlackFridayBanner';
 import ProjectCard from '@/components/ProjectCard';
-import { portfolioProjects } from '@/lib/portfolio-projects';
+import { portfolioProjects, localizePortfolioProject } from '@/lib/portfolio-projects';
 import { englishPath } from '@/lib/locales';
 
 const capabilities = [
@@ -30,12 +30,7 @@ const englishCapabilities = [
   { number: '02', title: 'Design', description: 'Visual identity, typography and structure that reflect your business.' },
   { number: '03', title: 'Development', description: 'Fast, responsive websites with a solid technical foundation and room to grow.' },
 ];
-const englishProjects: Record<string, { category: string; eyebrow: string; introduction: string }> = {
-  'blog-lab': { category: 'Digital media', eyebrow: 'A place for stories', introduction: 'A digital space for culture, entertainment, sport and engaging stories.' },
-  'black-raven': { category: 'Brand website', eyebrow: 'Experiences rooted in nature', introduction: 'The digital home of Wilderness Academy and its outdoor programmes.' },
-  'zavod-zzt': { category: 'Organisation website', eyebrow: 'A space for green ideas', introduction: 'The website of the Institute for Green Technology.' },
-  'moj-glas-steje': { category: 'Project website', eyebrow: 'A clear space for the message', introduction: 'The website of the Moj Glas Šteje project.' },
-};
+
 
 export default function HomeClient({ english = false }: { english?: boolean }) {
   const t = (sl: string, en: string) => english ? en : sl;
@@ -197,7 +192,7 @@ export default function HomeClient({ english = false }: { english?: boolean }) {
 
           <div className="grid gap-x-7 gap-y-14 md:grid-cols-2" style={{ transitionDelay: '100ms' }}>
             {portfolioProjects.map((project, index) => (
-              <ProjectCard key={project.slug} project={english ? { ...project, ...englishProjects[project.slug] } : project} number={index + 1} english={english} />
+              <ProjectCard key={project.slug} project={localizePortfolioProject(project, english)} number={index + 1} english={english} />
             ))}
           </div>
         </div>
