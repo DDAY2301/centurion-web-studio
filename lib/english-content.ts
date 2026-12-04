@@ -73,5 +73,35 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Referral partner', text: 'Refer clients to us and earn 15% commission on contract value. Dedicated partner dashboard and fast collaboration decisions.', link: '/en/kontakt', linkLabel: 'Become referral partner' },
     { title: 'Technology partner', text: 'Collaborate on complex integrations, API connections and custom requirements. Joint business case development and technical knowledge sharing.', link: '/en/kontakt', linkLabel: 'Become technology partner' },
     { title: 'Agency partner', text: 'White-label delivery under your brand. Special agency terms and priority support for your client projects.', link: '/en/kontakt', linkLabel: 'Become agency partner' }
-  ], action: { label: 'Start partnership conversation', href: '/en/kontakt' } }
+  ], action: { label: 'Start partnership conversation', href: '/en/kontakt' } },
+  'pravno-obvestilo': { title: 'Legal Notice', eyebrow: 'Legal Notice', heading: 'Legal notice for Lumeli website.', description: 'Company registration, contact details, copyright, liability and applicable law.', cards: [
+    { title: 'Company and registration', text: 'CENTURION, trgovina in storitve, d.o.o. is the legal entity operating the Lumeli brand. Registered at the District Court of Ljubljana, registration number 9184015000, VAT ID SI91840150.', link: '/en/pravni-podatki', linkLabel: 'Company details' },
+    { title: 'Contact', text: 'Email: dan.grmusa@gmail.com. Website: https://lumeli.net.' },
+    { title: 'Responsible person', text: 'The director of Centurion d.o.o. is responsible for editorial content.' },
+    { title: 'Copyright', text: 'All content on this website is copyright protected and belongs to Centurion d.o.o. or its licensors. The Lumeli brand and logos are protected trademarks.' },
+    { title: 'Liability', text: 'Content is for informational purposes. Centurion d.o.o. does not assume liability for completeness, accuracy, or damages arising from use. External links open in new tabs.' },
+    { title: 'Data protection', text: 'Personal data processed per GDPR and ZVOP-2. See Privacy Policy and Cookie Policy for details.', link: '/en/politika-zasebnosti', linkLabel: 'Privacy Policy' },
+    { title: 'Terms of use', text: 'Use of this website implies acceptance of terms. See Terms of Service for details.', link: '/en/pogoji-uporabe', linkLabel: 'Terms of Service' },
+    { title: 'Applicable law', text: 'Slovenian law applies. Courts in Ljubljana have jurisdiction.' }
+  ], action: { label: 'Back to contact', href: '/en/kontakt' } },
+  'pogoji-uporabe': { title: 'Terms of Service', eyebrow: 'Terms of Service', heading: 'Terms of service for Lumeli website.', description: 'Conditions governing the use of the Lumeli website and services.', cards: [
+    { title: 'Acceptance', text: 'By using this website, you accept these terms. If you do not agree, please do not use the website.' },
+    { title: 'Intellectual property', text: 'All content, design and code are owned by Centurion d.o.o. or licensed. Unauthorized copying is prohibited.' },
+    { title: 'User conduct', text: 'You may not use the website for unlawful purposes, to transmit harmful code, or to interfere with site operation.' },
+    { title: 'No warranty', text: 'The website is provided "as is" without warranties. Centurion d.o.o. disclaims liability for errors, interruptions or damages.' },
+    { title: 'External links', text: 'Links to third-party websites are provided for convenience. Centurion d.o.o. is not responsible for their content.' },
+    { title: 'Changes', text: 'Terms may be updated. Continued use constitutes acceptance of revised terms.' },
+    { title: 'Governing law', text: 'These terms are governed by Slovenian law. Courts in Ljubljana have exclusive jurisdiction.' }
+  ], action: { label: 'Back to contact', href: '/en/kontakt' } },
+  'pravni-podatki': { title: 'Company Details', eyebrow: 'Company Details', heading: 'Legal entity information for Centurion d.o.o.', description: 'Official registration and contact details for the company operating the Lumeli brand.', cards: [
+    { title: 'Legal name', text: 'CENTURION, trgovina in storitve, d.o.o.' },
+    { title: 'Trade name / Brand', text: 'Lumeli' },
+    { title: 'Address', text: 'Ob dolenjski železnici 12, 1000 Ljubljana, Slovenia' },
+    { title: 'Registration number', text: '9184015000' },
+    { title: 'VAT ID', text: 'SI91840150' },
+    { title: 'Court register', text: 'District Court of Ljubljana' },
+    { title: 'Activity', text: 'Web design and development, digital services, consulting' },
+    { title: 'Contact', text: 'Email: dan.grmusa@gmail.com. Website: https://lumeli.net.' },
+    { title: 'Responsible person', text: 'Director of Centurion d.o.o.' }
+  ], action: { label: 'Back to contact', href: '/en/kontakt' } }
 };
