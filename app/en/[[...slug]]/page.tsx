@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageIntro from '@/components/PageIntro';
+import HomeClient from '@/app/HomeClient';
+import KonfiguratorClient from '@/app/konfigurator/KonfiguratorClient';
+import PartnerjiClient from '@/app/partnerji/PartnerjiClient';
 import { englishPages } from '@/lib/english-content';
 import { CAMPAIGN, COUPON_VARIANTS, isCampaignActive } from '@/lib/campaign';
 
@@ -24,6 +27,9 @@ export default async function EnglishPage({ params }: Props) {
   const key = (await params).slug?.join('/') || '';
   const page = englishPages[key];
   if (!page) notFound();
+  if (key === '') return <HomeClient english />;
+  if (key === 'konfigurator') return <KonfiguratorClient />;
+  if (key === 'partnerji') return <PartnerjiClient />;
   const active = isCampaignActive();
   return (
     <main id="main" lang="en" className="text-[#20362d]">
