@@ -1,11 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { englishPath } from '@/lib/locales';
 import { useEffect, useRef, useState } from 'react';
 import ProjectCard from '@/components/ProjectCard';
-import { portfolioProjects } from '@/lib/portfolio-projects';
+import { portfolioProjects, localizePortfolioProject } from '@/lib/portfolio-projects';
 
-export default function PortfolioClient() {
+export default function PortfolioClient({ english = false }: { english?: boolean }) {
+  const t = (sl: string, en: string) => english ? en : sl;
+  const href = (path: string) => english ? englishPath(path) : path;
   const [isVisible, setIsVisible] = useState(false);
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
 
@@ -25,7 +28,7 @@ export default function PortfolioClient() {
   }, []);
 
   return (
-    <main id="main" className="bg-[#f8f5ef]">
+    <main id="main" lang={english ? "en" : "sl"} className="bg-[#f8f5ef]">
       {/* Hero Section with Parallax */}
       <section
         ref={(el) => { sectionRefs.current[0] = el; }}
@@ -46,12 +49,12 @@ export default function PortfolioClient() {
           style={{ backgroundColor: '#416b5920', opacity: 0.4 }}
           aria-hidden="true"
         />
-        <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#416b59]" style={{ transitionDelay: '0ms' }}>Izbrane reference</p>
+        <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#416b59]" style={{ transitionDelay: '0ms' }}>{t("Izbrane reference", "Selected projects")}</p>
         <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.08] tracking-[-.07em] sm:text-7xl" style={{ transitionDelay: '100ms' }}>
-          Vsaka dobra zgodba ima svojo digitalno podobo<span className="text-[#c98686]">.</span>
+          {t("Vsaka dobra zgodba ima svojo digitalno podobo", "Every great story has its own digital identity")}<span className="text-[#c98686]">.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-lg leading-9 text-[#53675d]" style={{ transitionDelay: '200ms' }}>
-          Štirje različni projekti, štiri različna izhodišča. Oglejte si njihove predstavitve in obiščite resnične spletne strani.
+          {t("Štirje različni projekti, štiri različna izhodišča. Oglejte si njihove predstavitve in obiščite resnične spletne strani.", "Four different projects, four different starting points. Explore their case studies and visit the live websites.")}
         </p>
       </section>
 
@@ -71,7 +74,7 @@ export default function PortfolioClient() {
           aria-hidden="true"
         />
         <div className="mx-auto grid max-w-7xl gap-7 md:grid-cols-2" style={{ transitionDelay: '100ms' }}>
-          {portfolioProjects.map((project, index) => <ProjectCard key={project.slug} project={project} number={index + 1} />)}
+          {portfolioProjects.map((project, index) => <ProjectCard key={project.slug} project={localizePortfolioProject(project, english)} number={index + 1} english={english} />)}
         </div>
       </section>
 
@@ -91,10 +94,10 @@ export default function PortfolioClient() {
           aria-hidden="true"
         />
         <h2 className="max-w-2xl text-3xl font-semibold tracking-[-.05em] sm:text-4xl" style={{ transitionDelay: '0ms' }}>
-          Naslednji projekt bi lahko bil vaš.
+          {t("Naslednji projekt bi lahko bil vaš.", "Your project could be next.")}
         </h2>
-        <Link href="/kontakt" className="rounded-full bg-[#416b59] px-8 py-4 text-sm font-semibold text-white hover:bg-[#304f42]" style={{ transitionDelay: '100ms' }}>
-          Začnimo pogovor ↗
+        <Link href={href("/kontakt")} className="rounded-full bg-[#416b59] px-8 py-4 text-sm font-semibold text-white hover:bg-[#304f42]" style={{ transitionDelay: '100ms' }}>
+          {t("Začnimo pogovor ↗", "Let's start a conversation ↗")}
         </Link>
       </section>
     </main>
