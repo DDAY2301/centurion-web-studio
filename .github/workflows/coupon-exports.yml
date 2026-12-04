@@ -36,35 +36,35 @@ jobs:
 
       - name: Convert coupons to PNG and PDF
         run: |
-          python -c "
-import pathlib
-import sys
+          python - <<'PY'
+          import pathlib
+          import sys
 
-# Add scripts to path
-sys.path.insert(0, 'scripts')
+          # Add scripts to path
+          sys.path.insert(0, 'scripts')
 
-try:
-    import cairosvg
-except ImportError:
-    print('CairoSVG not available')
-    sys.exit(1)
+          try:
+              import cairosvg
+          except ImportError:
+              print('CairoSVG not available')
+              sys.exit(1)
 
-COUPONS_DIR = pathlib.Path('public/coupons')
-OUTPUT_DIR = pathlib.Path('public/coupons')
+          COUPONS_DIR = pathlib.Path('public/coupons')
+          OUTPUT_DIR = pathlib.Path('public/coupons')
 
-for svg_file in COUPONS_DIR.glob('*.svg'):
-    base_name = svg_file.stem
-    png_path = OUTPUT_DIR / f'{base_name}.png'
-    pdf_path = OUTPUT_DIR / f'{base_name}.pdf'
+          for svg_file in COUPONS_DIR.glob('*.svg'):
+              base_name = svg_file.stem
+              png_path = OUTPUT_DIR / f'{base_name}.png'
+              pdf_path = OUTPUT_DIR / f'{base_name}.pdf'
 
-    try:
-        cairosvg.svg2png(url=str(svg_file), write_to=str(png_path), output_width=1200, output_height=630)
-        cairosvg.svg2pdf(url=str(svg_file), write_to=str(pdf_path))
-        print(f'✓ Converted {base_name} to PNG and PDF')
-    except Exception as e:
-        print(f'✗ Failed to convert {base_name}: {e}')
-        sys.exit(1)
-"
+              try:
+                  cairosvg.svg2png(url=str(svg_file), write_to=str(png_path), output_width=1200, output_height=630)
+                  cairosvg.svg2pdf(url=str(svg_file), write_to=str(pdf_path))
+                  print(f'✓ Converted {base_name} to PNG and PDF')
+              except Exception as e:
+                  print(f'✗ Failed to convert {base_name}: {e}')
+                  sys.exit(1)
+          PY
 
       - name: Verify output files
         run: |
