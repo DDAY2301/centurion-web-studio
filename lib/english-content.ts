@@ -47,8 +47,9 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Email us', text: 'For enquiries, quotations or project information, contact us directly by email.', link: 'mailto:dan.grmusa@gmail.com', linkLabel: 'dan.grmusa@gmail.com' }
   ], action: { label: 'Explore services', href: '/en/storitve' } },
   'politika-zasebnosti': { title: 'Privacy', eyebrow: 'Privacy', heading: 'Your privacy matters.', description: 'Information about privacy and data processing on the Lumeli website.', cards: [
-    { title: 'Data controller', text: 'Lumeli is a brand of Centurion d.o.o. The controller’s contact and registration details are pending completion.' },
+    { title: 'Data controller', text: 'The data controller is CENTURION, trgovina in storitve, d.o.o., Ob dolenjski železnici 12, 1000 Ljubljana, Slovenia, registration number 9184015000. Lumeli is a brand of the company. Contact: dan.grmusa@gmail.com.' },
     { title: 'Contact form', text: 'Online enquiries are currently disabled. Before enabling the form, we will explain the processing purpose, legal basis, retention period, recipients and how to exercise your rights.' },
+    { title: 'Email enquiries and your rights', text: 'If you contact us by email, we use the data you provide to respond and discuss potential cooperation. Depending on the circumstances, the legal basis is steps taken at your request before entering a contract or our legitimate interest in business communication. You may contact us to exercise applicable rights of access, rectification, erasure, restriction, portability or objection. You may also lodge a complaint with the Slovenian Information Commissioner.', link: 'https://www.ip-rs.si/', linkLabel: 'Information Commissioner' },
     { title: 'Technical services', text: 'Hosting, analytics and cookie details depend on the final production configuration. They will be verified and included in the complete privacy policy.' },
     { title: 'Notice status', text: 'This page is a draft. It does not replace the final legal notice concerning personal data processing.' }
   ], action: { label: 'Back to contact', href: '/en/kontakt' } },
