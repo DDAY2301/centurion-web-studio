@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { englishPath } from '@/lib/locales';
 import type { PortfolioProject } from '@/lib/portfolio-projects';
 
 const tones = {
@@ -24,13 +25,14 @@ const tones = {
   },
 };
 
-export default function ProjectCard({ project, number }: { project: PortfolioProject; number: number }) {
-  const href = '/portfolio/' + project.slug;
+export default function ProjectCard({ project, number, english = false }: { project: PortfolioProject; number: number; english?: boolean }) {
+  const route = '/portfolio/' + project.slug;
+  const href = english ? englishPath(route) : route;
   const tone = tones[project.accent];
 
   return (
     <article className="group">
-      <Link href={href} aria-label={'Preberite več o projektu ' + project.name} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20362d]">
+      <Link href={href} aria-label={(english ? 'Read more about ' : 'Preberite več o projektu ') + project.name} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20362d]">
         <div className={'relative flex min-h-[310px] flex-col justify-between overflow-hidden p-7 transition-transform duration-300 group-hover:-translate-y-1 sm:min-h-[380px] sm:p-10 ' + tone.surface}>
           <div className={'flex items-center justify-between gap-4 border-b pb-5 text-[11px] font-semibold uppercase tracking-[.18em] ' + tone.line}>
             <span>{project.category}</span>
@@ -51,8 +53,8 @@ export default function ProjectCard({ project, number }: { project: PortfolioPro
       <div className="flex flex-wrap items-start justify-between gap-6 border-b border-[#d9ded4] py-6">
         <p className="max-w-md flex-1 text-sm leading-7 text-[#566a5d]">{project.introduction}</p>
         <div className="flex flex-col gap-3 text-sm font-semibold text-[#20362d]">
-          <Link href={href} className="underline-offset-4 hover:underline">Predstavitev ↗</Link>
-          <a href={project.url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">Spletna stran ↗</a>
+          <Link href={href} className="underline-offset-4 hover:underline">{english ? 'Case study' : 'Predstavitev'} ↗</Link>
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{english ? 'Website' : 'Spletna stran'} ↗</a>
         </div>
       </div>
     </article>
