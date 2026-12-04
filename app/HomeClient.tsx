@@ -95,7 +95,7 @@ export default function HomeClient({ english = false }: { english?: boolean }) {
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d9ded4] py-5 text-[11px] font-semibold uppercase tracking-[.18em] text-[#57685d]" style={{ transitionDelay: '0ms' }}>
             <span>{t("Lumeli / Digitalni studio", "Lumeli / Digital studio")}</span>
-            <span className="hidden sm:inline">{t("{t("Oblikovanje", "Design")} & razvoj spletnih strani", "Website design & development")}</span>
+            <span className="hidden sm:inline">{t("Oblikovanje & razvoj spletnih strani", "Website design & development")}</span>
             <span>{t("Slovenija · 2026", "Slovenia · 2026")}</span>
           </div>
 
@@ -148,7 +148,7 @@ export default function HomeClient({ english = false }: { english?: boolean }) {
                 </div>
                 <div className="flex flex-wrap justify-between gap-3 border-t border-[#668074]/45 pt-5 text-[11px] uppercase tracking-[.16em] text-[#c8d7cb]">
                   <span>{t("Strategija", "Strategy")}</span>
-                  <span>Oblikovanje</span>
+                  <span>{t("Oblikovanje", "Design")}</span>
                   <span>{t("Razvoj", "Development")}</span>
                 </div>
               </div>
