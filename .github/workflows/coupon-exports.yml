@@ -71,24 +71,18 @@ jobs:
           echo "Output files:"
           ls -la public/coupons/*.png public/coupons/*.pdf
 
-          png_count=$(ls public/coupons/*.png 2>/dev/null | wc -l)
-          pdf_count=$(ls public/coupons/*.pdf 2>/dev/null | wc -l)
-
-          echo "PNG files: $png_count"
-          echo "PDF files: $pdf_count"
-
-          if [ "$png_count" -ne 4 ] || [ "$pdf_count" -ne 4 ]; then
-            echo "Error: Expected 4 PNG and 4 PDF files, got $png_count PNG and $pdf_count PDF"
-            exit 1
-          fi
-
-          # Check files are non-empty
-          for f in public/coupons/*.png public/coupons/*.pdf; do
-            if [ ! -s "$f" ]; then
-              echo "Error: $f is empty or missing"
-              exit 1
-            fi
+          for name in custom-project landing-page new-website redesign; do
+            for prefix in "" "en-"; do
+              for ext in svg png pdf; do
+                f="public/coupons/${prefix}${name}.${ext}"
+                if [ ! -s "$f" ]; then
+                  echo "Error: $f is empty or missing"
+                  exit 1
+                fi
+              done
+            done
           done
+          echo "Verified 8 bilingual coupon sets (SVG, PNG, PDF)."
 
       - name: Create ZIP archive
         run: |
