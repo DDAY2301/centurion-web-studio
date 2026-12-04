@@ -18,7 +18,7 @@ const paths = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...paths.flatMap((path) => [path, '/en' + (path === '/' ? '' : path)].map((localizedPath) => ({
+  return [...paths.flatMap((path) => [path, '/en' + (path === '/' ? '' : path)].map((localizedPath): MetadataRoute.Sitemap[number] => ({
     url: domain + localizedPath,
     alternates: { languages: { sl: domain + path, en: domain + '/en' + (path === '/' ? '' : path) } },
     changeFrequency: path === '/' ? 'weekly' : 'monthly',
