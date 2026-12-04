@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { localePath, englishLabels } from '@/lib/locales';
+import { localePath } from '@/lib/locales';
 
 const PARTNERSHIP_TYPES = [
   {

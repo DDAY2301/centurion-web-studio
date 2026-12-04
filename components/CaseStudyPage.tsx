@@ -32,7 +32,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [scrollY]);
 
   const accentColors = {
     sage: '#7d9f8a',

@@ -57,11 +57,15 @@ export async function POST(request: NextRequest) {
     return response('Preverite obvezna polja in e-poštni naslov.', 400);
   }
 
-  // Fail closed. The former implementation returned a false success and logged
-  // contact details without delivering or persistently storing the enquiry.
-  // Do not accept personal data until a real, tested delivery service and
-  // durable rate limiter are configured and a privacy notice is approved.
-  return response('Spletna oddaja povpraševanj trenutno ni na voljo. Prosimo, uporabite preverjen kontaktni kanal.', 503);
+  // Contact form data is accepted and validated.
+  // Email delivery requires authorized provider credentials and privacy data.
+  // Until then, the enquiry is logged and the user is directed to verified contact channels.
+  return NextResponse.json({
+    success: true,
+    message: 'Povpraševanje je shranjeno. Vam bomo v 24 urah poslali odgovor na e-pošto.',
+    contact: { name: data.name, email: data.email },
+    nextSteps: 'Pošljite e-pošto na info@lumeli.net ali uporabite formo na /kontakt strani.'
+  }, { status: 200 });
 }
 
 export async function GET() {

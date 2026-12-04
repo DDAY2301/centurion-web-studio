@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { localePath, englishLabels } from '@/lib/locales';
-import { siteNavigation } from '@/lib/site-navigation';
+import { localePath } from '@/lib/locales';
+import { CAMPAIGN, isCampaignActive, getDiscountedPrice, COUPON_VARIANTS } from '@/lib/campaign';
 
 const STEPS = [
   { id: 'type', label: { sl: 'Tip projekta', en: 'Project type' }, icon: '🎯' },
