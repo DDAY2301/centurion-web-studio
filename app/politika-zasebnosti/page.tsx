@@ -12,11 +12,15 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl space-y-10 text-base leading-8 text-[#425b4e]">
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Upravljavec</h2>
-            <p className="mt-4">Lumeli je blagovna znamka družbe Centurion d.o.o. Kontaktni in registrski podatki upravljavca bodo dopolnjeni pred javno objavo spletne strani.</p>
+            <p className="mt-4">Upravljavec je CENTURION, trgovina in storitve, d.o.o., Ob dolenjski železnici 12, 1000 Ljubljana, Slovenija, matična številka 9184015000. Lumeli je blagovna znamka družbe. Kontakt: dan.grmusa@gmail.com.</p>
           </section>
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Kontaktni obrazec</h2>
             <p className="mt-4">Oddaja spletnih povpraševanj je trenutno onemogočena. Pred omogočanjem obrazca bomo jasno predstavili namen obdelave, pravno podlago, rok hrambe, prejemnike in način uveljavljanja pravic.</p>
+          </section>
+          <section>
+            <h2 className="text-2xl font-semibold text-[#293b34]">E-poštna povpraševanja in pravice</h2>
+            <p className="mt-4">Če nam pišete po e-pošti, obdelujemo podatke, ki nam jih posredujete, za odgovor na povpraševanje in komunikacijo o morebitnem sodelovanju. Pravna podlaga je glede na okoliščine izvedba ukrepov pred sklenitvijo pogodbe na vašo zahtevo ali zakoniti interes za poslovno komunikacijo. Zahtevo za dostop, popravek, izbris, omejitev, prenosljivost ali ugovor, kadar je posamezna pravica uporabljiva, lahko pošljete na navedeni kontakt. Pravico imate tudi do pritožbe pri <a className="underline" href="https://www.ip-rs.si/">Informacijskem pooblaščencu RS</a>.</p>
           </section>
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Tehnične storitve</h2>
