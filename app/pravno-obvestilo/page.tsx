@@ -83,7 +83,7 @@ export default function PravnoObvestiloPage() {
                 <section>
                   <h2 className="text-2xl font-bold text-white mb-4">2. Kontakt</h2>
                   <div className="space-y-3 text-brand-light">
-                    <p className="text-lg"><strong>E-pošta:</strong> <a href={`mailto:${c.contact.email}`} className="text-accent-primary hover:underline">{c.contact.email}</a></p>
+                    <p className="text-lg"><strong>E-pošta:</strong> <a href={`mailto:${c.contact.primaryEmail}`} className="text-accent-primary hover:underline">{c.contact.primaryEmail}</a>, <a href={`mailto:${c.contact.emails[1]}`} className="text-accent-primary hover:underline">{c.contact.emails[1]}</a></p>
                     <p className="text-lg"><strong>Spletna stran:</strong> <a href={c.contact.website} className="text-accent-primary hover:underline" target="_blank" rel="noopener noreferrer">{c.contact.website}</a></p>
                   </div>
                 </section>
@@ -94,7 +94,7 @@ export default function PravnoObvestiloPage() {
                   <div className="space-y-3 text-brand-light">
                     <p className="text-lg">Za vsebino na tej spletni strani je odgovoren:</p>
                     <p className="text-lg"><strong>Direktor:</strong> Lastnik podjetja CENTURION, trgovina in storitve, d.o.o.</p>
-                    <p className="text-lg"><strong>Kontakt za uredniške vprašanja:</strong> <a href={`mailto:${c.contact.email}`} className="text-accent-primary hover:underline">{c.contact.email}</a></p>
+                    <p className="text-lg"><strong>Kontakt za uredniške vprašanja:</strong> <a href={`mailto:${c.contact.primaryEmail}`} className="text-accent-primary hover:underline">{c.contact.primaryEmail}</a>, <a href={`mailto:${c.contact.emails[1]}`} className="text-accent-primary hover:underline">{c.contact.emails[1]}</a></p>
                   </div>
                 </section>
 
@@ -173,7 +173,8 @@ export default function PravnoObvestiloPage() {
             <div>
               <h3 className="font-semibold text-white mb-3">Kontakt</h3>
               <ul className="space-y-2 text-sm text-brand-light">
-                <li><a href={`mailto:${c.contact.email}`} className="hover:text-white transition-colors">{c.contact.email}</a></li>
+                <li><a href={`mailto:${c.contact.primaryEmail}`} className="hover:text-white transition-colors">{c.contact.primaryEmail}</a></li>
+                <li><a href={`mailto:${c.contact.emails[1]}`} className="hover:text-white transition-colors">{c.contact.emails[1]}</a></li>
                 <li>{c.address.street}, {c.address.postalCode} {c.address.city}</li>
               </ul>
             </div>

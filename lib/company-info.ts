@@ -29,7 +29,8 @@ export const COMPANY_INFO = {
 
   /** Contact information from verified registry */
   contact: {
-    email: 'dan.grmusa@gmail.com',
+    emails: ['centurion@klemec.org', 'dan.grmusa@gmail.com'],
+    primaryEmail: 'centurion@klemec.org',
     website: 'https://lumeli.net',
   },
 
@@ -50,5 +51,20 @@ export function formatAddress(info: typeof COMPANY_INFO.address): string {
 /** Helper to format full legal name with registration */
 export function formatLegalEntity(info: typeof COMPANY_INFO): string {
   return `${info.legalName}, reg. št.: ${info.registration.registrationNumber}, DDV: ${info.registration.vatId}`;
+}
+
+/** Get all contact emails as mailto links */
+export function getContactEmails(info: typeof COMPANY_INFO): string[] {
+  return info.contact.emails.map(e => `mailto:${e}`);
+}
+
+/** Get primary contact email as mailto link */
+export function getPrimaryContactEmail(info: typeof COMPANY_INFO): string {
+  return `mailto:${info.contact.primaryEmail}`;
+}
+
+/** Get formatted contact emails for display */
+export function formatContactEmails(info: typeof COMPANY_INFO): string {
+  return info.contact.emails.join(', ');
 }
 export type CompanyInfo = typeof COMPANY_INFO;

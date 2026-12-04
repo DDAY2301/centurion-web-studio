@@ -46,10 +46,11 @@ export const englishPages: Record<string, EnglishPage> = {
   ], action: { label: 'Contact us', href: '/en/kontakt' } },
   'kontakt': { title: 'Contact', eyebrow: 'Contact', heading: 'Tell us about your idea.', description: 'A new website, redesign or bespoke project? A conversation about your goals is a good place to start.', cards: [
     { title: 'Together we will find the right direction.', text: 'For our first conversation, it helps to know your business, target audience, desired pages and timeframe. You do not need to prepare everything in advance.' },
-    { title: 'Email us', text: 'For enquiries, quotations or project information, contact us directly by email.', link: 'mailto:dan.grmusa@gmail.com', linkLabel: 'dan.grmusa@gmail.com' }
+    { title: 'Email us', text: 'For enquiries, quotations or project information, contact us directly by email.', link: 'mailto:centurion@klemec.org', linkLabel: 'centurion@klemec.org' },
+    { title: 'Email us', text: 'Alternative contact for project information.', link: 'mailto:dan.grmusa@gmail.com', linkLabel: 'dan.grmusa@gmail.com' }
   ], action: { label: 'Explore services', href: '/en/storitve' } },
   'politika-zasebnosti': { title: 'Privacy', eyebrow: 'Privacy', heading: 'Your privacy matters.', description: 'Information about privacy and data processing on the Lumeli website.', cards: [
-    { title: 'Data controller', text: 'The data controller is CENTURION, trgovina in storitve, d.o.o., Ob dolenjski železnici 12, 1000 Ljubljana, Slovenia, registration number 9184015000. Lumeli is a brand of the company. Contact: dan.grmusa@gmail.com.' },
+    { title: 'Data controller', text: 'The data controller is CENTURION, trgovina in storitve, d.o.o., Ob dolenjski železnici 12, 1000 Ljubljana, Slovenia, registration number 9184015000. Lumeli is a brand of the company. Contact: centurion@klemec.org, dan.grmusa@gmail.com.' },
     { title: 'Contact form', text: 'Online enquiries are currently disabled. Before enabling the form, we will explain the processing purpose, legal basis, retention period, recipients and how to exercise your rights.' },
     { title: 'Email enquiries and your rights', text: 'If you contact us by email, we use the data you provide to respond and discuss potential cooperation. Depending on the circumstances, the legal basis is steps taken at your request before entering a contract or our legitimate interest in business communication. You may contact us to exercise applicable rights of access, rectification, erasure, restriction, portability or objection. You may also lodge a complaint with the Slovenian Information Commissioner.', link: 'https://www.ip-rs.si/', linkLabel: 'Information Commissioner' },
     { title: 'Technical services', text: 'Hosting, analytics and cookie details depend on the final production configuration. They will be verified and included in the complete privacy policy.' },
@@ -69,7 +70,7 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Managing cookies', text: 'You can change cookie settings in your browser. Most browsers allow blocking or deleting cookies. Disabling essential cookies may prevent parts of the site from working.' },
     { title: 'Detailed list', text: 'Currently only essential cookies for session and security are used. When analytics or marketing cookies are added, they will be listed here with purpose, provider and duration.' },
     { title: 'Consent and withdrawal', text: 'Non-essential cookies require explicit opt-in consent. You may withdraw consent anytime by deleting cookies in browser settings or via our consent manager (to be added when analytics/marketing introduced).' },
-    { title: 'Contact', text: 'For questions about cookies, contact us at dan.grmusa@gmail.com.' }
+    { title: 'Contact', text: 'For questions about cookies, contact us at centurion@klemec.org or dan.grmusa@gmail.com.' }
   ], action: { label: 'Back to contact', href: '/en/kontakt' } },
   'partnerji': { title: 'Partners', eyebrow: 'Partnership Program', heading: 'Grow together with Lumeli.', description: 'We build long-term partnerships with agencies, consultants and technology providers who share our commitment to quality and thoughtful digital products.', cards: [
     { title: 'Referral partner', text: 'Refer clients to us and earn 15% commission on contract value. Dedicated partner dashboard and fast collaboration decisions.', link: '/en/kontakt', linkLabel: 'Become referral partner' },
@@ -77,8 +78,8 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'Agency partner', text: 'White-label delivery under your brand. Special agency terms and priority support for your client projects.', link: '/en/kontakt', linkLabel: 'Become agency partner' }
   ], action: { label: 'Start partnership conversation', href: '/en/kontakt' } },
   'pravno-obvestilo': { title: 'Legal Notice', eyebrow: 'Legal Notice', heading: 'Legal notice for Lumeli website.', description: 'Company registration, contact details, copyright, liability and applicable law.', cards: [
-    { title: 'Company and registration', text: `${COMPANY_INFO.legalName} is the legal entity operating the Lumeli brand. Registered at the District Court of Ljubljana, registration number ${COMPANY_INFO.registration.registrationNumber}, VAT ID ${COMPANY_INFO.registration.vatId}.`, link: '/en/pravni-podatki', linkLabel: 'Company details' },
-    { title: 'Contact', text: 'Email: dan.grmusa@gmail.com. Website: https://lumeli.net.' },
+    { title: 'Company and registration', text: 'CENTURION, trgovina in storitve, d.o.o. is the legal entity operating the Lumeli brand. Registered at the District Court of Ljubljana, registration number 9184015000, VAT ID SI91840150.', link: '/en/pravni-podatki', linkLabel: 'Company details' },
+    { title: 'Contact', text: 'Email: centurion@klemec.org, dan.grmusa@gmail.com. Website: https://lumeli.net.' },
     { title: 'Responsible person', text: 'The director of Centurion d.o.o. is responsible for editorial content.' },
     { title: 'Copyright', text: 'All content on this website is copyright protected and belongs to Centurion d.o.o. or its licensors. The Lumeli brand and logos are protected trademarks.' },
     { title: 'Liability', text: 'Content is for informational purposes. Centurion d.o.o. does not assume liability for completeness, accuracy, or damages arising from use. External links open in new tabs.' },
@@ -103,7 +104,7 @@ export const englishPages: Record<string, EnglishPage> = {
     { title: 'VAT ID', text: COMPANY_INFO.registration.vatId },
     { title: 'Court register', text: 'District Court of Ljubljana' },
     { title: 'Activity', text: 'Web design and development, digital services, consulting' },
-    { title: 'Contact', text: 'Email: dan.grmusa@gmail.com. Website: https://lumeli.net.' },
+    { title: 'Contact', text: 'Email: centurion@klemec.org, dan.grmusa@gmail.com. Website: https://lumeli.net.' },
     { title: 'Responsible person', text: 'Director of Centurion d.o.o.' }
   ], action: { label: 'Back to contact', href: '/en/kontakt' } }
 };

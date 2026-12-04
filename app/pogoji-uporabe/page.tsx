@@ -65,7 +65,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">10. Stik</h2>
-            <p className="mt-4">Za vprašanja glede teh pogojев nas kontaktirajte na <a href={`mailto:${COMPANY_INFO.contact.email}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.email}</a>.</p>
+            <p className="mt-4">Za vprašanja glede teh pogojев nas kontaktirajte na <a href={`mailto:${COMPANY_INFO.contact.primaryEmail}`} className="text-accent-primary hover:underline">{COMPANY_INFO.contact.primaryEmail}</a>.</p>
           </section>
 
           <Link href="/" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Nazaj na domačo stran ↗</Link>

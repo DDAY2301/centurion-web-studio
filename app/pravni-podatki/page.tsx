@@ -32,6 +32,10 @@ export default function LegalNoticePage() {
           ))}
           <div className="grid gap-2 py-5 sm:grid-cols-[minmax(0,230px)_1fr] sm:gap-6">
             <dt className="text-sm font-semibold text-[#526b5b]">Kontakt / Contact</dt>
+            <dd><a className="break-all text-[#416b59] underline underline-offset-4" href="mailto:centurion@klemec.org">centurion@klemec.org</a></dd>
+          </div>
+          <div className="grid gap-2 py-5 sm:grid-cols-[minmax(0,230px)_1fr] sm:gap-6">
+            <dt className="text-sm font-semibold text-[#526b5b]"></dt>
             <dd><a className="break-all text-[#416b59] underline underline-offset-4" href="mailto:dan.grmusa@gmail.com">dan.grmusa@gmail.com</a></dd>
           </div>
         </dl>

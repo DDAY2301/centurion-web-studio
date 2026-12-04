@@ -80,11 +80,10 @@ test.describe('Lumeli Website - Core Functionality', () => {
     await page.goto('/kontakt');
     await page.waitForLoadState('networkidle');
 
-    // Check email links exist - dan.grmusa@gmail.com is on kontakt page
+    // Check email links exist - centurion@klemec.org and dan.grmusa@gmail.com
+    await expect(page.locator('a[href="mailto:centurion@klemec.org"]').first()).toBeVisible();
     await expect(page.locator('a[href="mailto:dan.grmusa@gmail.com"]').first()).toBeVisible();
-    // info@lumeli.net is mentioned in legal pages and API - check it's on kontakt page
-    // Actually the kontakt page has dan.grmusa@gmail.com, legal pages have info@lumeli.net
-    // Let's check that at least one email contact is shown
+    // Verify both contact emails are shown
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
   });
 

@@ -230,7 +230,7 @@ export default function ProjectConfigurator() {
     doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
     doc.setFontSize(8);
     doc.setFont('helvetica', 'normal');
-    doc.text(`${COMPANY_INFO.brandName} — ${english ? 'Digital studio' : 'Digitalni studio'} | ${COMPANY_INFO.contact.website} | ${COMPANY_INFO.contact.email}`, pageWidth / 2, y, { align: 'center' });
+    doc.text('Lumeli — Digitalni studio | https://lumeli.net | centurion@klemec.org, dan.grmusa@gmail.com', pageWidth / 2, y, { align: 'center' });
     doc.text(`Generated: ${new Date().toLocaleDateString('sl-SI')}`, pageWidth / 2, y + 5, { align: 'center' });
 
     // Save
@@ -280,7 +280,8 @@ export default function ProjectConfigurator() {
 
   const handleSubmit = () => {
     const subject = english ? 'Lumeli project enquiry' : 'Povpraševanje za projekt Lumeli';
-    window.location.href = 'mailto:' + COMPANY_INFO.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(createBrief());
+    const emails = COMPANY_INFO.contact.emails.join(',');
+    window.location.href = 'mailto:' + emails + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(createBrief());
     setSubmitted(true);
   };
 

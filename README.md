@@ -49,8 +49,8 @@ Za navodila samostojnemu razvijalcu glejte `CLAUDE.md`.
 
 ## Kontakt
 
-E-pošta: {COMPANY_INFO.contact.email}
-Spletna stran: {COMPANY_INFO.contact.website}
+E-pošta: centurion@klemec.org, dan.grmusa@gmail.com
+Spletna stran: https://lumeli.net
 
 ## Varnost
 
