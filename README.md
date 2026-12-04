@@ -47,6 +47,11 @@ GitHub Actions **CI ni produkcijsko gostovanje**. Za Next.js API poti potrebujem
 
 Za navodila samostojnemu razvijalcu glejte `CLAUDE.md`.
 
+## Kontakt
+
+E-pošta: {COMPANY_INFO.contact.email}
+Spletna stran: {COMPANY_INFO.contact.website}
+
 ## Varnost
 
 Poverilnic nikoli ne shranjujte v Git. `.env.example` vsebuje le varne vzorčne nastavitve.

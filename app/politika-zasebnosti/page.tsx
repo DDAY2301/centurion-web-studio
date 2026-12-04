@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-[#293b34]">Your Rights</h2>
-            <p className="mt-4">You may exercise your rights by contacting us at {COMPANY_INFO.webStudio.email}. You also have the right to lodge complaints with the Information Commissioner of Slovenia (PIA RS) at https://www.ip-rs.si/.</p>
+            <p className="mt-4">You may exercise your rights by contacting us at {COMPANY_INFO.contact.email}. You also have the right to lodge complaints with the Information Commissioner of Slovenia (PIA RS) at https://www.ip-rs.si/.</p>
           </section>
 
           <Link href="/o-nas-kontakt" className="inline-flex rounded-full bg-[#416b59] px-7 py-3 text-sm font-semibold text-white hover:bg-[#304f42]">Back to Contact ↗</Link>
