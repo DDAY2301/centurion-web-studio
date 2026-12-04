@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { COMPANY_INFO } from '@/lib/company-info';
 import { usePathname } from 'next/navigation';
 import { localePath } from '@/lib/locales';
-import { CAMPAIGN, isCampaignActive, getDiscountedPrice, COUPON_VARIANTS } from '@/lib/campaign';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 const STEPS = [
   { id: 'type', label: { sl: 'Tip projekta', en: 'Project type' }, icon: '🎯' },
@@ -67,6 +68,12 @@ interface ConfiguratorState {
   };
 }
 
+interface SpecItem {
+  label: string;
+  value: string;
+  price: number;
+}
+
 export default function ProjectConfigurator() {
   const pathname = usePathname();
   const { english } = localePath(pathname);
@@ -81,6 +88,7 @@ export default function ProjectConfigurator() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [estimate, setEstimate] = useState<number | null>(null);
+  const [downloading, setDownloading] = useState(false);
 
   const calculateEstimate = () => {
     if (!state.type || !state.scope) return null;
@@ -95,6 +103,140 @@ export default function ProjectConfigurator() {
       if (feature) total += feature.price;
     });
     return Math.round(total);
+  };
+
+  const getSpecItems = (): SpecItem[] => {
+    const items: SpecItem[] = [];
+    const type = PROJECT_TYPES.find(t => t.id === state.type);
+    const scope = SCOPE_OPTIONS.find(s => s.id === state.scope);
+    const timeline = TIMELINE_OPTIONS.find(t => t.id === state.timeline);
+
+    if (type) {
+      items.push({ label: english ? 'Project type' : 'Tip projekta', value: english ? type.label.en : type.label.sl, price: type.basePrice });
+    }
+    if (scope) {
+      items.push({ label: english ? 'Scope' : 'Obseg', value: english ? scope.label.en : scope.label.sl, price: 0 });
+    }
+    if (timeline) {
+      items.push({ label: english ? 'Timeline' : 'Časovni okvir', value: english ? timeline.label.en : timeline.label.sl, price: 0 });
+    }
+    state.features.forEach(fId => {
+      const feature = FEATURES.find(f => f.id === fId);
+      if (feature) {
+        items.push({ label: english ? 'Feature' : 'Funkcionalnost', value: english ? feature.label.en : feature.label.sl, price: feature.price });
+      }
+    });
+    return items;
+  };
+
+  const generatePDF = () => {
+    if (!estimate) return;
+    setDownloading(true);
+
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 20;
+    let y = 20;
+
+    // Colors
+    const primaryColor: [number, number, number] = [0x20, 0x36, 0x2d];
+    const accentColor: [number, number, number] = [0xb4, 0x6b, 0x56];
+    const textColor: [number, number, number] = [0x53, 0x67, 0x5d];
+    const lightBg: [number, number, number] = [0xfd, 0xf8, 0xf7];
+
+    // Header
+    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.rect(0, 0, pageWidth, 45, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(24);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Lumeli', margin, 30);
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.text(english ? 'Project Specification' : 'Specifikacija projekta', pageWidth - margin, 30, { align: 'right' });
+
+    // Subtitle
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'normal');
+    y = 55;
+    doc.text(english ? 'Non-binding estimate — for discussion purposes only' : 'Nezavezujoča ocena — namenjena pogovorom', margin, y);
+
+    // Client info
+    y += 15;
+    doc.setFillColor(lightBg[0], lightBg[1], lightBg[2]);
+    doc.rect(margin, y, pageWidth - 2 * margin, 45, 'F');
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text(english ? 'Client Details' : 'Podatki stranke', margin + 5, y + 8);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+    doc.setFontSize(10);
+    doc.text(`${english ? 'Name' : 'Ime'}: ${state.contact.name}`, margin + 5, y + 18);
+    doc.text(`${english ? 'Email' : 'E-pošta'}: ${state.contact.email}`, margin + 5, y + 27);
+    if (state.contact.company) {
+      doc.text(`${english ? 'Company' : 'Podjetje'}: ${state.contact.company}`, margin + 5, y + 36);
+    } else {
+      doc.text(`${english ? 'Company' : 'Podjetje'}: ${english ? 'Not provided' : 'Ni podano'}`, margin + 5, y + 36);
+    }
+
+    // Specification table
+    y += 55;
+    const specItems = getSpecItems();
+
+    const tableData = specItems.map((item, index) => [
+      index + 1,
+      item.label,
+      item.value,
+      `€${item.price.toLocaleString()}`,
+    ]);
+
+    autoTable(doc, {
+      startY: y,
+      head: [[english ? '#' : '#', english ? 'Category' : 'Kategorija', english ? 'Selection' : 'Izbira', english ? 'Price (€)' : 'Cena (€)']],
+      body: tableData,
+      theme: 'striped',
+      headStyles: { fillColor: primaryColor, textColor: 255, fontStyle: 'bold', fontSize: 10 },
+      bodyStyles: { textColor: primaryColor, fontSize: 9 },
+      alternateRowStyles: { fillColor: [0xf8, 0xf5, 0xef] },
+      columnStyles: { 0: { cellWidth: 10 }, 3: { cellWidth: 30, halign: 'right' } },
+      margin: { left: margin, right: margin },
+    });
+
+    // Total
+    const finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY;
+    y = finalY + 10;
+    doc.setFillColor(accentColor[0], accentColor[1], accentColor[2]);
+    doc.rect(margin, y, pageWidth - 2 * margin, 20, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text(`${english ? 'Estimated Total' : 'Ocenjena skupna cena'}: €${estimate.toLocaleString()}`, pageWidth / 2, y + 13, { align: 'center' });
+
+    // Disclaimer
+    y += 30;
+    doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'italic');
+    const disclaimer = english
+      ? 'This is a non-binding estimate generated by the Lumeli project configurator. Final pricing requires a detailed requirements analysis and formal quotation. Prices exclude third-party costs unless explicitly included. Valid for 30 days from generation.'
+      : 'To je nezavezujoča ocena, ustvarjena s konfiguratorjem projektov Lumeli. Končna cena zahteva podrobno analizo zahtev in formalno ponudbo. Cene ne vključujejo stroškov tretjih ponudnikov, razen če je to izrecno navedeno. Veljavno 30 dni od generiranja.';
+    const splitDisclaimer = doc.splitTextToSize(disclaimer, pageWidth - 2 * margin);
+    doc.text(splitDisclaimer[0], margin, y);
+
+    // Footer
+    y += splitDisclaimer.length * 5 + 10;
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Lumeli — Digitalni studio | https://lumeli.net | info@lumeli.net', pageWidth / 2, y, { align: 'center' });
+    doc.text(`Generated: ${new Date().toLocaleDateString('sl-SI')}`, pageWidth / 2, y + 5, { align: 'center' });
+
+    // Save
+    const fileName = `${english ? 'lumeli-project-spec' : 'lumeli-specifikacija-projekta'}-${new Date().toISOString().split('T')[0]}.pdf`;
+    doc.save(fileName);
+    setDownloading(false);
   };
 
   const handleNext = () => {
@@ -420,13 +562,24 @@ export default function ProjectConfigurator() {
           </div>
         </div>
 
-        {/* Estimate Summary */}
+        {/* Estimate Summary & PDF Download */}
         {estimate && step >= 4 && (
           <div className="mt-8 p-6 bg-[#fdf8f7] rounded-xl border border-[#f5ebe9]">
-            <h3 className="font-semibold text-[#20362d] mb-3 flex items-center gap-2">
-              <span className="text-xl">{STEPS[4].icon}</span>
-              {english ? 'Estimated investment' : 'Ocenjena naložba'}
-            </h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-semibold text-[#20362d] flex items-center gap-2">
+                <span className="text-xl">{STEPS[4].icon}</span>
+                {english ? 'Estimated investment' : 'Ocenjena naložba'}
+              </h3>
+              <button
+                onClick={generatePDF}
+                disabled={downloading}
+                className="px-4 py-2 rounded-lg border border-[#b46b56] text-[#b46b56] text-sm font-semibold hover:bg-[#fdf8f7] transition-colors disabled:opacity-50"
+              >
+                {downloading
+                  ? (english ? 'Generating...' : 'Generiranje...')
+                  : (english ? 'Download PDF' : 'Prenesi PDF')}
+              </button>
+            </div>
             <div className="text-4xl font-bold text-[#b46b56]">€{estimate.toLocaleString()}</div>
             <p className="mt-2 text-sm text-[#53675d]">
               {english ? 'Non-binding estimate. Final price depends on detailed requirements.' : 'Nezavezujoča ocena. Končna cena je odvisna od podrobnih zahtev.'}
